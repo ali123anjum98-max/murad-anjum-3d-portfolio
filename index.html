@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murad Anjum — AI Chatbot Maker & Web Developer</title>
+<meta name="description" content="Murad Anjum builds 24/7 AI booking chatbots, websites and software for growing businesses.">
+<style>
+:root{--lime:#b6ff2e;--lime2:#7ee000;--black:#050505;--panel:#0d0f0a;--line:rgba(182,255,46,.25);--text:#f2f5ec;--muted:#a9b39b}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0}
+.glow{position:fixed;width:60vw;height:60vw;border-radius:50%;background:radial-gradient(circle,rgba(182,255,46,.14),transparent 65%);top:-20vw;right:-15vw;z-index:0;pointer-events:none}
+main{position:relative;z-index:1;max-width:1150px;margin:0 auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font-weight:900;font-size:24px;letter-spacing:1px}.logo span{color:var(--lime)}
+nav .links a{color:var(--muted);text-decoration:none;margin-left:26px;font-weight:600}
+nav .links a:hover{color:var(--lime)}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;perspective:1200px}
+.badge{display:inline-block;border:1px solid var(--line);color:var(--lime);padding:8px 16px;border-radius:999px;font-weight:700;font-size:13px;letter-spacing:2px;background:rgba(182,255,46,.06);width:fit-content}
+h1{font-size:clamp(48px,9vw,104px);line-height:.98;font-weight:900;margin:24px 0 10px;text-transform:uppercase}
+h1 .lime{color:var(--lime);text-shadow:0 0 34px rgba(182,255,46,.55)}
+.role{font-size:clamp(20px,3.4vw,32px);font-weight:700;color:#dfe8cf}
+.hero p{color:var(--muted);font-size:18px;line-height:1.65;max-width:620px;margin:20px 0 34px}
+.btns{display:flex;gap:18px;flex-wrap:wrap}
+.btn{position:relative;display:inline-block;padding:17px 34px;border-radius:16px;font-weight:900;font-size:16px;text-decoration:none;transform-style:preserve-3d;transition:transform .18s ease;will-change:transform}
+.btn-primary{background:linear-gradient(180deg,#d4ff6a,var(--lime) 45%,var(--lime2));color:#101a00;box-shadow:0 10px 0 #3f6d00,0 22px 38px rgba(182,255,46,.35)}
+.btn-primary:hover{transform:translateY(-3px) rotateX(8deg)}
+.btn-primary:active{transform:translateY(6px);box-shadow:0 4px 0 #3f6d00}
+.btn-ghost{background:#101208;color:var(--lime);border:1px solid var(--line);box-shadow:0 10px 0 #1c2408,0 22px 38px rgba(0,0,0,.6)}
+.btn-ghost:hover{transform:translateY(-3px) rotateX(8deg)}
+.btn-ghost:active{transform:translateY(6px);box-shadow:0 4px 0 #1c2408}
+.photo-wrap{margin-top:44px;display:flex;align-items:center;gap:20px}
+.photo{width:118px;height:118px;border-radius:28px;background:linear-gradient(145deg,#1a2208,#0a0d05);border:2px solid var(--lime);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:var(--lime);box-shadow:0 18px 40px rgba(182,255,46,.25),inset 0 0 30px rgba(182,255,46,.12);transform:rotateY(-14deg) rotateX(6deg)}
+.photo-wrap small{color:var(--muted);line-height:1.5}
+section{padding:90px 0 20px}
+h2{font-size:clamp(32px,5vw,52px);font-weight:900;text-transform:uppercase;margin-bottom:12px}
+h2 span{color:var(--lime)}
+.sub{color:var(--muted);font-size:17px;line-height:1.65;max-width:680px;margin-bottom:40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;perspective:1200px}
+.card{background:linear-gradient(160deg,rgba(182,255,46,.08),var(--panel) 55%);border:1px solid var(--line);border-radius:24px;padding:32px;transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 24px 50px rgba(0,0,0,.55)}
+.card:hover{box-shadow:0 34px 70px rgba(182,255,46,.18)}
+.card .icon{font-size:38px;transform:translateZ(46px);display:block;margin-bottom:18px}
+.card h3{font-size:22px;margin-bottom:12px;transform:translateZ(34px)}
+.card p{color:var(--muted);line-height:1.65;transform:translateZ(22px)}
+.card a{color:var(--lime);font-weight:800;text-decoration:none;display:inline-block;margin-top:18px;transform:translateZ(30px)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;text-align:center}
+.stat{border:1px solid var(--line);border-radius:24px;padding:30px 16px;background:rgba(13,15,10,.8)}
+.stat b{font-size:40px;color:var(--lime);display:block}
+.stat span{color:var(--muted);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.step{padding:28px;border-left:3px solid var(--lime);background:rgba(13,15,10,.75);border-radius:0 20px 20px 0}
+.step b{color:var(--lime);font-size:15px;letter-spacing:2px}
+.step h3{margin:10px 0}.step p{color:var(--muted);line-height:1.6}
+.contact{text-align:center;padding:100px 0 70px}
+.contact p{color:var(--muted);font-size:18px;margin:16px auto 34px;max-width:560px;line-height:1.65}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:640px){nav .links{display:none}.hero{min-height:74vh}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div class="glow"></div>
+<main>
+<nav>
+  <div class="logo">MURAD<span>.</span>ANJUM</div>
+  <div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero">
+  <span class="badge">● AVAILABLE FOR CLIENTS</span>
+  <h1>Murad<br><span class="lime">Anjum</span></h1>
+  <div class="role">AI Chatbot Maker · Web Developer · Software Developer</div>
+  <p>I build 24/7 AI booking chatbots, fast websites and smart software that turn your website visitors into real customers — even while you sleep.</p>
+  <div class="btns">
+    <a class="btn btn-primary" href="https://jazzup-salon.vercel.app/" target="_blank" rel="noopener">▶ Live Chatbot Demo</a>
+    <a class="btn btn-ghost" href="#contact">Start a Project</a>
+  </div>
+  <div class="photo-wrap">
+    <div class="photo" id="photoBox">MA</div>
+    <small><b style="color:var(--text)">Murad Anjum</b><br>Building AI products for salons &amp; growing businesses.</small>
+  </div>
+</header>
+
+<section id="services" class="reveal">
+  <h2>What I <span>Build</span></h2>
+  <p class="sub">Custom AI and web solutions, designed around your brand, your services and your customers.</p>
+  <div class="grid">
+    <div class="card tilt"><span class="icon">🤖</span><h3>AI Booking Chatbots</h3><p>A 24/7 AI concierge on your website that answers customer questions instantly and books appointments automatically.</p></div>
+    <div class="card tilt"><span class="icon">🌐</span><h3>Websites</h3><p>Modern, fast, mobile-first websites with 3D elements and design that makes your brand look premium.</p></div>
+    <div class="card tilt"><span class="icon">📊</span><h3>Dashboards &amp; Software</h3><p>Centralized dashboards to track bookings, leads and customer inquiries in one clean place.</p></div>
+    <div class="card tilt"><span class="icon">🎯</span><h3>Lead Capture</h3><p>Franchise, consultation and enquiry leads captured automatically — no customer ever slips away.</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="stats">
+    <div class="stat"><b>24/7</b><span>Chatbot always online</span></div>
+    <div class="stat"><b>&lt;5s</b><span>Instant customer replies</span></div>
+    <div class="stat"><b>100%</b><span>Custom to your brand</span></div>
+    <div class="stat"><b>1</b><span>Dashboard for everything</span></div>
+  </div>
+</section>
+
+<section id="work" class="reveal">
+  <h2>Featured <span>Work</span></h2>
+  <p class="sub">Real, live work you can try right now.</p>
+  <div class="grid">
+    <div class="card tilt"><span class="icon">💈</span><h3>Salon AI Booking Concierge</h3><p>A live demo for premium salon chains: instant answers on services, styling and bridal offerings, automated appointment booking and lead capture — embedded right in the website.</p><a href="https://jazzup-salon.vercel.app/" target="_blank" rel="noopener">Try the live demo →</a></div>
+    <div class="card tilt"><span class="icon">🧠</span><h3>Custom AI Chatbots</h3><p>Chatbots trained on your own services, locations and offers, tailored to your brand voice and customer questions.</p><a href="#contact">Get yours →</a></div>
+    <div class="card tilt"><span class="icon">🚀</span><h3>3D Portfolio Websites</h3><p>Fully 3D, animated portfolio and business websites — like this one — built to impress clients at first glance.</p><a href="#contact">Build mine →</a></div>
+  </div>
+</section>
+
+<section id="process" class="reveal">
+  <h2>How It <span>Works</span></h2>
+  <p class="sub">Simple process, fast delivery.</p>
+  <div class="steps">
+    <div class="step"><b>STEP 01</b><h3>We Talk</h3><p>You tell me about your business, services and customers.</p></div>
+    <div class="step"><b>STEP 02</b><h3>I Build</h3><p>Your custom chatbot or website is built around your brand.</p></div>
+    <div class="step"><b>STEP 03</b><h3>You Test</h3><p>You try the live demo and I refine it until it feels right.</p></div>
+    <div class="step"><b>STEP 04</b><h3>Go Live</h3><p>It launches on your website and starts booking customers 24/7.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="contact reveal">
+  <h2>Let's Build <span>Yours</span></h2>
+  <p>Want an AI booking chatbot or a website that brings you customers? Message me and let's start.</p>
+  <div class="btns" style="justify-content:center">
+    <a class="btn btn-primary" href="mailto:ali123anjum98@gmail.com">✉ Email Murad</a>
+    <a class="btn btn-ghost" href="https://jazzup-salon.vercel.app/" target="_blank" rel="noopener">See Demo First</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Murad Anjum</span>
+  <span>AI Chatbots · Websites · Software</span>
+</footer>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const canvas=document.getElementById('bg');
+const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,.1,100);
+camera.position.z=9;
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+const lime=0xb6ff2e;
+// Central 3D torus knot
+const knot=new THREE.Mesh(
+  new THREE.TorusKnotGeometry(2.1,.62,220,36),
+  new THREE.MeshStandardMaterial({color:0x141a08,metalness:.85,roughness:.25,emissive:lime,emissiveIntensity:.14})
+);
+knot.position.set(3.4,.4,-1.5);scene.add(knot);
+const wire=new THREE.Mesh(
+  new THREE.TorusKnotGeometry(2.16,.66,90,14),
+  new THREE.MeshBasicMaterial({color:lime,wireframe:true,transparent:true,opacity:.16})
+);
+wire.position.copy(knot.position);scene.add(wire);
+// Floating 3D shapes
+const shapes=[];
+const geos=[new THREE.IcosahedronGeometry(.5,0),new THREE.OctahedronGeometry(.55,0),new THREE.TorusGeometry(.42,.16,14,40),new THREE.BoxGeometry(.62,.62,.62)];
+for(let i=0;i<26;i++){
+  const m=new THREE.Mesh(geos[i%geos.length],
+    new THREE.MeshStandardMaterial({color:0x101408,metalness:.8,roughness:.3,emissive:lime,emissiveIntensity:.22,wireframe:i%3===0}));
+  m.position.set((Math.random()-.5)*17,(Math.random()-.5)*11,-2-Math.random()*5);
+  m.userData={s:.3+Math.random()*.9,o:Math.random()*Math.PI*2,y:m.position.y};
+  scene.add(m);shapes.push(m);
+}
+// Particles
+const N=900,pos=new Float32Array(N*3);
+for(let i=0;i<N*3;i++)pos[i]=(Math.random()-.5)*26;
+const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const points=new THREE.Points(pg,new THREE.PointsMaterial({color:lime,size:.045,transparent:true,opacity:.75}));
+scene.add(points);
+
+scene.add(new THREE.AmbientLight(0xffffff,.5));
+const l1=new THREE.PointLight(lime,90);l1.position.set(6,5,6);scene.add(l1);
+const l2=new THREE.PointLight(0xffffff,36);l2.position.set(-7,-4,5);scene.add(l2);
+
+let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const clock=new THREE.Clock();
+function tick(){
+  const t=clock.getElapsedTime();
+  knot.rotation.x=t*.22;knot.rotation.y=t*.3;
+  wire.rotation.copy(knot.rotation);
+  knot.position.y=.4+Math.sin(t*.8)*.28;wire.position.y=knot.position.y;
+  shapes.forEach(m=>{m.rotation.x+=.006*m.userData.s;m.rotation.y+=.009*m.userData.s;m.position.y=m.userData.y+Math.sin(t*m.userData.s+m.userData.o)*.45});
+  points.rotation.y=t*.02;
+  const scroll=scrollY/Math.max(1,document.body.scrollHeight-innerHeight);
+  camera.position.x+=((mx*1.6)-camera.position.x)*.045;
+  camera.position.y+=((-my*1.1-scroll*2.2)-camera.position.y)*.045;
+  camera.lookAt(0,0,0);
+  renderer.render(scene,camera);
+  requestAnimationFrame(tick);
+}
+tick();
+
+// 3D tilt cards
+document.querySelectorAll('.tilt').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg) translateZ(10px)`;
+  });
+  card.addEventListener('pointerleave',()=>card.style.transform='');
+});
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
