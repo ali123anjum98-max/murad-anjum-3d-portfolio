@@ -31,6 +31,23 @@ h1 .lime{color:var(--lime);text-shadow:0 0 34px rgba(182,255,46,.55)}
 .btn-ghost{background:#101208;color:var(--lime);border:1px solid var(--line);box-shadow:0 10px 0 #1c2408,0 22px 38px rgba(0,0,0,.6)}
 .btn-ghost:hover{transform:translateY(-3px) rotateX(8deg)}
 .btn-ghost:active{transform:translateY(6px);box-shadow:0 4px 0 #1c2408}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.laptop-wrap{perspective:1400px}
+.laptop{transform:rotateY(-16deg) rotateX(7deg);transform-style:preserve-3d;transition:transform .35s ease}
+.laptop:hover{transform:rotateY(-6deg) rotateX(3deg)}
+.screen{background:linear-gradient(160deg,#141a08,#070905 60%);border:2px solid var(--lime);border-radius:22px;padding:26px;box-shadow:0 40px 90px rgba(182,255,46,.28),inset 0 0 50px rgba(182,255,46,.10);position:relative;transform-style:preserve-3d}
+.screen .bar{display:flex;gap:8px;margin-bottom:20px}.screen .bar i{width:12px;height:12px;border-radius:50%;background:var(--lime);display:block;opacity:.9}.screen .bar i:nth-child(2){opacity:.55}.screen .bar i:nth-child(3){opacity:.3}
+.avatar3d{width:150px;height:150px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#eaffb0,var(--lime) 45%,#4d7a00);display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:900;color:#142100;transform:translateZ(90px);box-shadow:0 34px 60px rgba(182,255,46,.45);animation:floaty 3.2s ease-in-out infinite;overflow:hidden}
+.avatar3d img{width:100%;height:100%;object-fit:cover}
+@keyframes floaty{0%,100%{transform:translateZ(90px) translateY(0)}50%{transform:translateZ(90px) translateY(-14px)}}
+.screen h3{text-align:center;font-size:26px;transform:translateZ(50px)}
+.screen p{text-align:center;color:var(--muted);margin:8px 0 18px;transform:translateZ(40px)}
+.chatline{background:rgba(182,255,46,.10);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0;font-size:15px;transform:translateZ(36px)}
+.chatline.me{background:var(--lime);color:#142100;font-weight:700;margin-left:44px}
+.base{height:18px;background:linear-gradient(180deg,#2a330f,#0c0f06);border:1px solid var(--line);border-radius:4px 4px 18px 18px;margin:0 -26px;transform:rotateX(38deg);transform-origin:top}
+.chip{position:absolute;background:var(--lime);color:#142100;font-weight:900;padding:10px 16px;border-radius:999px;box-shadow:0 18px 36px rgba(182,255,46,.4);transform:translateZ(120px);animation:floaty 3.8s ease-in-out infinite}
+.chip.c1{top:-18px;right:-14px}.chip.c2{bottom:44px;left:-30px;animation-delay:.7s}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.laptop-wrap{max-width:460px}}
 .photo-wrap{margin-top:44px;display:flex;align-items:center;gap:20px}
 .photo{width:118px;height:118px;border-radius:28px;background:linear-gradient(145deg,#1a2208,#0a0d05);border:2px solid var(--lime);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:var(--lime);box-shadow:0 18px 40px rgba(182,255,46,.25),inset 0 0 30px rgba(182,255,46,.12);transform:rotateY(-14deg) rotateX(6deg)}
 .photo-wrap small{color:var(--muted);line-height:1.5}
@@ -70,6 +87,8 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);d
 </nav>
 
 <header class="hero">
+ <div class="hero-grid">
+  <div>
   <span class="badge">● AVAILABLE FOR CLIENTS</span>
   <h1>Murad<br><span class="lime">Anjum</span></h1>
   <div class="role">AI Chatbot Maker · Web Developer · Software Developer</div>
@@ -78,6 +97,20 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);d
     <a class="btn btn-primary" href="https://jazzup-salon.vercel.app/" target="_blank" rel="noopener">▶ Live Chatbot Demo</a>
     <a class="btn btn-ghost" href="#contact">Start a Project</a>
   </div>
+  </div>
+  <div class="laptop-wrap"><div class="laptop">
+    <div class="screen">
+      <span class="chip c1">24/7 AI 🤖</span><span class="chip c2">Bookings ✓</span>
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="avatar3d" id="avatarBox">MA</div>
+      <h3>Hi, I'm Murad 👋</h3>
+      <p>Your AI booking concierge, always online.</p>
+      <div class="chatline">Customer: I want a haircut tomorrow ✂️</div>
+      <div class="chatline me">AI: Done! Booked for 11:00 AM ✅</div>
+    </div>
+    <div class="base"></div>
+  </div></div>
+ </div>
   <div class="photo-wrap">
     <div class="photo" id="photoBox">MA</div>
     <small><b style="color:var(--text)">Murad Anjum</b><br>Building AI products for salons &amp; growing businesses.</small>
